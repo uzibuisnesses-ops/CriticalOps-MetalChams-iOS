@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -18,7 +19,7 @@ jobs:
         uses: beerpiss/theos-action@v1
         with:
           theos-dir: theos
-          theos-sdks: https://github.com/theos/sdks
+          theos-sdks: https://github.com
 
       - name: Build Tweak
         env:
