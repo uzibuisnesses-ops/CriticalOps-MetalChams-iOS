@@ -19,7 +19,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential fakeroot rsync curl perl git libxml2 unzip xz-utils
 
-          curl -fSL "http://security.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2ubuntu0.2_amd64.deb" -o /tmp/libtinfo5.deb
+          POOL_URL="https://ubuntu.com"
+          DEB_NAME="$(curl -fsSL "${POOL_URL}/" | grep -oE 'libtinfo5_6\.3-2ubuntu[0-9.]+_amd64\.deb' | sort -V | tail -n 1)"
+          DEB_NAME="${DEB_NAME:-libtinfo5_6.3-2ubuntu0.4_amd64.deb}"
+          curl -fSL "${POOL_URL}/${DEB_NAME}" -o /tmp/libtinfo5.deb
           sudo apt-get install -y /tmp/libtinfo5.deb
           rm -f /tmp/libtinfo5.deb
 
