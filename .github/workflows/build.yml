@@ -28,6 +28,7 @@ jobs:
           curl -fSL "${GH}/sbingner/llvm-project/releases/latest/download/linux-ios-arm64e-clang-toolchain.tar.lzma" -o /tmp/toolchain.tar.lzma
           tar --lzma -xf /tmp/toolchain.tar.lzma -C /tmp
           mv /tmp/ios-arm64e-clang-toolchain/* "$THEOS_DIR/toolchain/linux/iphone/"
+          rm -rf "$THEOS_DIR/toolchain/linux/iphone/include/c++/v1"
           rm -rf /tmp/toolchain.tar.lzma /tmp/ios-arm64e-clang-toolchain
 
           curl -fSL "${GH}/theos/sdks/archive/master.zip" -o /tmp/sdks.zip
