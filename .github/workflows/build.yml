@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout code
@@ -16,11 +16,8 @@ jobs:
       - name: Setup Theos
         run: |
           set -euo pipefail
-          echo "deb http://ubuntu.com jammy main universe" | sudo tee /etc/apt/sources.list.d/jammy.list
-          echo "deb http://security.ubuntu.com/ubuntu jammy-security main universe" | sudo tee -a /etc/apt/sources.list.d/jammy.list
           sudo apt-get update
           sudo apt-get install -y build-essential fakeroot rsync curl perl git libxml2 unzip xz-utils libtinfo5
-          sudo rm -f /etc/apt/sources.list.d/jammy.list
 
           GH="https://github.com"
           THEOS_DIR="$HOME/theos"
