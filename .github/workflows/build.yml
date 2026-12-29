@@ -38,7 +38,10 @@ jobs:
           echo "THEOS=$THEOS_DIR" >> "$GITHUB_ENV"
 
       - name: Build Tweak
-        run: make clean package FINALPACKAGE=1
+        run: |
+          make clean package FINALPACKAGE=1 \
+            ADDITIONAL_OBJCFLAGS="-fno-modules" \
+            ADDITIONAL_OBJCPPFLAGS="-fno-modules"
 
       - name: Upload Dylib and Deb
         uses: actions/upload-artifact@v4
