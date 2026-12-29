@@ -1,0 +1,30 @@
+name: Build Dylib
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: waruhachi/theos-action@v2.6.5
+        with:
+          theos-src: 'waruhachi/theos'
+          theos-branch: 'main'
+          sdks-src: 'waruhachi/sdks'
+          sdks-branch: 'main'
+
+      - name: Build Tweak
+        run: make clean package FINALPACKAGE=1
+
+      - name: Upload Dylib and Deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: tweak-output
+          path: |
+            .theos/obj/**/*.dylib
+            packages/*.deb
