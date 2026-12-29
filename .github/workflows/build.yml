@@ -1,25 +1,36 @@
-name: Build Dylib
+# .github/workflows/build.yml
+name: Build Tweak
+
 on:
-  workflow_dispatch:
   push:
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
+
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Theos
-        uses: Randomblock1/theos-action@v1.6
+        uses: beerpiss/theos-action@v1
+        with:
+          theos-dir: theos
+          theos-sdks: https://github.com/theos/sdks
 
       - name: Build Tweak
-        run: make clean package FINALPACKAGE=1
+        env:
+          THEOS: ${{ github.workspace }}/theos
+        run: |
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
 
       - name: Upload Dylib and Deb
         uses: actions/upload-artifact@v4
         with:
-          name: tweak-output
+          name: tweak-artifacts
           path: |
-            .theos/obj/**/*.dylib
             packages/*.deb
+            .theos/obj/**/*.dylib
+          if-no-files-found: error
