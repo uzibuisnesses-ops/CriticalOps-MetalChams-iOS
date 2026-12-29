@@ -5,18 +5,13 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Theos
-        uses: waruhachi/theos-action@v2.6.5
-        with:
-          theos-src: 'waruhachi/theos'
-          theos-branch: 'main'
-          sdks-src: 'waruhachi/sdks'
-          sdks-branch: 'main'
+        uses: Randomblock1/theos-action@v1.6
 
       - name: Build Tweak
         run: make clean package FINALPACKAGE=1
