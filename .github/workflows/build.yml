@@ -28,7 +28,6 @@ jobs:
           curl -fSL "${GH}/sbingner/llvm-project/releases/latest/download/linux-ios-arm64e-clang-toolchain.tar.lzma" -o /tmp/toolchain.tar.lzma
           tar --lzma -xf /tmp/toolchain.tar.lzma -C /tmp
           mv /tmp/ios-arm64e-clang-toolchain/* "$THEOS_DIR/toolchain/linux/iphone/"
-          rm -rf "$THEOS_DIR/toolchain/linux/iphone/include/c++/v1"
           rm -rf /tmp/toolchain.tar.lzma /tmp/ios-arm64e-clang-toolchain
 
           curl -fSL "${GH}/theos/sdks/archive/master.zip" -o /tmp/sdks.zip
@@ -36,13 +35,15 @@ jobs:
           mv /tmp/theos-sdks/sdks-master/*.sdk "$THEOS_DIR/sdks/"
           rm -rf /tmp/sdks.zip /tmp/theos-sdks
 
+          if ls "$THEOS_DIR/sdks"/iPhoneOS14*.sdk >/dev/null 2>&1; then
+            rm -rf "$THEOS_DIR/sdks"/iPhoneOS1[5-9]*.sdk "$THEOS_DIR/sdks"/iPhoneOS2*.sdk
+          fi
+          ls -la "$THEOS_DIR/sdks"
+
           echo "THEOS=$THEOS_DIR" >> "$GITHUB_ENV"
 
       - name: Build Tweak
-        run: |
-          make clean package FINALPACKAGE=1 \
-            ADDITIONAL_OBJCFLAGS="-fno-modules" \
-            ADDITIONAL_OBJCPPFLAGS="-fno-modules"
+        run: make clean package FINALPACKAGE=1
 
       - name: Upload Dylib and Deb
         uses: actions/upload-artifact@v4
